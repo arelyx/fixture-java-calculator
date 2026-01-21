@@ -101,6 +101,68 @@ public class CalculatorTest {
         assertEqual(6.0, Calculator.multiply(2.5, 2.4), "test_multiply_floats");
     }
 
+    // ---- Division Tests ----
+
+    private static void testDividePositive() {
+        assertEqual(2.0, Calculator.divide(6.0, 3.0), "test_divide_positive");
+    }
+
+    private static void testDivideNegative() {
+        assertEqual(2.0, Calculator.divide(-6.0, -3.0), "test_divide_negative");
+    }
+
+    private static void testDivideByOne() {
+        assertEqual(9.0, Calculator.divide(9.0, 1.0), "test_divide_by_one");
+    }
+
+    private static void testDivideZeroNumerator() {
+        assertEqual(0.0, Calculator.divide(0.0, 5.0), "test_divide_zero_numerator");
+    }
+
+    private static void testDivideFloats() {
+        assertEqual(2.5, Calculator.divide(5.0, 2.0), "test_divide_floats");
+    }
+
+    private static void testDivideByZero() {
+        assertThrows(ArithmeticException.class, () -> Calculator.divide(10.0, 0.0), "test_divide_by_zero");
+    }
+
+    private static void testDivideFractional() {
+        assertEqual(0.5, Calculator.divide(1.0, 2.0), "test_divide_fractional");
+    }
+
+    // ---- Power Tests ----
+
+    private static void testPowerPositive() {
+        assertEqual(8.0, Calculator.power(2.0, 3.0), "test_power_positive");
+    }
+
+    private static void testPowerZeroExp() {
+        assertEqual(1.0, Calculator.power(5.0, 0.0), "test_power_zero_exp");
+    }
+
+    private static void testPowerOneExp() {
+        assertEqual(5.0, Calculator.power(5.0, 1.0), "test_power_one_exp");
+    }
+
+    private static void testPowerSquare() {
+        assertEqual(25.0, Calculator.power(5.0, 2.0), "test_power_square");
+    }
+
+    // ---- Modulo Tests ----
+
+    private static void testModuloBasic() {
+        assertEqual(1.0, Calculator.modulo(10.0, 3.0), "test_modulo_basic");
+    }
+
+    private static void testModuloNegative() {
+        assertEqual(-1.0, Calculator.modulo(-10.0, 3.0), "test_modulo_negative");
+    }
+
+    private static void testModuloZeroDivisor() {
+        assertThrows(ArithmeticException.class, () -> Calculator.modulo(10.0, 0.0), "test_modulo_zero_divisor");
+    }
+
     public static void main(String[] args) {
         System.out.println("Running CalculatorTest...");
         System.out.println();
@@ -125,6 +187,26 @@ public class CalculatorTest {
         testMultiplyZero();
         testMultiplyOne();
         testMultiplyFloats();
+
+        // Division
+        testDividePositive();
+        testDivideNegative();
+        testDivideByOne();
+        testDivideZeroNumerator();
+        testDivideFloats();
+        testDivideByZero();
+        testDivideFractional();
+
+        // Power
+        testPowerPositive();
+        testPowerZeroExp();
+        testPowerOneExp();
+        testPowerSquare();
+
+        // Modulo
+        testModuloBasic();
+        testModuloNegative();
+        testModuloZeroDivisor();
 
         System.out.println();
         System.out.println("Results: " + totalTests + " tests, " + passedTests + " passed, " + failedTests + " failed");
