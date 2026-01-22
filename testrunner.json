@@ -1,0 +1,30 @@
+{
+  "project": {
+    "name": "fixture-java-calculator",
+    "language": "java",
+    "description": "Java calculator demonstrating TestRunner capabilities"
+  },
+  "test": {
+    "command": "bash run_tests.sh",
+    "working_directory": ".",
+    "timeout_seconds": 60,
+    "environment": {}
+  },
+  "llm": {
+    "provider": "ollama",
+    "model": "glm-4.7-flash:latest",
+    "base_url": "http://insight:11434",
+    "timeout_seconds": 120
+  },
+  "hints_file": "HINTS.md",
+  "report": {
+    "output_dir": "./reports",
+    "filename": "test_report.html",
+    "title": "Java Calculator Test Results"
+  },
+  "git": {
+    "enabled": true,
+    "compare_ref": "HEAD~1",
+    "include_uncommitted": true
+  }
+}
