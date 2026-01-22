@@ -1,0 +1,14 @@
+# Java
+*.class
+build/
+out/
+*.jar
+
+# TestRunner
+.testrunner/
+reports/
+
+# IDE
+.idea/
+.vscode/
+*.iml
